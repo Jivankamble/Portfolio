@@ -1,0 +1,952 @@
+/* Base Styles & Animations */
+* {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+.dark body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Raleway', sans-serif;
+}
+
+/* Animated Background */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(37, 255, 70, 0.689);
+    animation: floatUp 15s infinite linear;
+}
+
+.bubble:nth-child(1) {
+    width: 100px;
+    height: 100px;
+    left: 10%;
+    animation-duration: 20s;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    right: 15%;
+    top: 20%;
+    animation-duration: 25s;
+    animation-delay: 2s;
+    background: rgba(138, 92, 246, 0.592);
+}
+
+.bubble:nth-child(3) {
+    width: 80px;
+    height: 80px;
+    left: 30%;
+    top: 60%;
+    animation-duration: 18s;
+    animation-delay: 4s;
+    background: rgba(16, 185, 129, 0.538);
+}
+
+.bubble:nth-child(4) {
+    width: 120px;
+    height: 120px;
+    right: 25%;
+    top: 70%;
+    animation-duration: 22s;
+    animation-delay: 6s;
+    background: rgba(255, 178, 44, 0.647);
+}
+
+.bubble:nth-child(5) {
+    width: 60px;
+    height: 60px;
+    left: 20%;
+    top: 30%;
+    animation-duration: 16s;
+    animation-delay: 8s;
+    background: rgba(249, 70, 255, 0.586);
+}
+
+.floating-shape {
+    position: absolute;
+    opacity: 0.05;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #3b83f6a1, transparent);
+    top: 10%;
+    right: 5%;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morphing 10s infinite;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(45deg, #976bff9c, transparent);
+    bottom: 15%;
+    left: 10%;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: morphing 8s infinite reverse;
+}
+
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(45deg, #06ffaca9, transparent);
+    top: 50%;
+    left: 80%;
+    border-radius: 50% 20% 20% 50% / 50% 40% 60% 50%;
+    animation: morphing 12s infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes morphing {
+    0% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+    25% {
+        border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+    }
+    50% {
+        border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+    }
+    75% {
+        border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+    }
+    100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+}
+
+/* Hero Background */
+.hero-bg {
+    background: radial-gradient(circle at 10% 20%, rgba(91, 173, 254, 0.1) 0%, rgba(245, 245, 245, 0) 100%);
+}
+
+.dark .hero-bg {
+    background: radial-gradient(circle at 10% 20%, rgba(29, 78, 216, 0.1) 0%, rgba(15, 23, 42, 0) 100%);
+}
+
+/* Card Effects */
+.card {
+    transform: perspective(1000px) rotateY(0deg);
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card:hover {
+    transform: perspective(1000px) rotateY(10deg);
+}
+
+/* Skill Bars */
+.skill-bar {
+    transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+    width: 0;
+}
+
+/* Blob Animation */
+.blob {
+    filter: blur(70px);
+    animation: blob 8s infinite;
+}
+
+.wave {
+    animation-name: wave;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite;
+    transform-origin: 70% 70%;
+    display: inline-block;
+}
+
+/* Section Titles */
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50%;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+}
+
+.dark .section-title::after {
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+}
+
+/* Project Cards */
+.project-card {
+    transition: all 0.3s ease;
+    transform: translateY(0);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.dark .project-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(255, 255, 255, 0.1), 0 10px 10px -5px rgba(255, 255, 255, 0.04);
+}
+
+/* Navigation Links */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.dark .nav-link::after {
+    background: #60a5fa;
+}
+
+/* Contact Form */
+.contact-input:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.dark .contact-input:focus {
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}
+
+.floating {
+    animation: float 6s ease-in-out infinite;
+}
+
+.pulse-slow {
+    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+    .mobile-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-out;
+    }
+    #location{
+    display: flex;
+    flex-direction: column;
+   }
+    .mobile-menu.open {
+        transform: translateX(0);
+    }
+}
+
+
+
+
+
+
+@media (max-width: 768px) {
+   
+    #mobb .flex.items-center span {
+        display: inline-block;
+        max-width: calc(100% - 40px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    
+    @media (max-width: 400px) {
+        #mobb .flex.items-center span {
+            white-space: normal;
+            word-break: break-all;
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Certificate Section */
+.certificates-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+}
+
+.certificate-item {
+    
+    border-radius: 15px;
+    overflow: hidden;
+    width: 320px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    position: relative;
+}
+
+.certificate-item:nth-child(1) {
+    animation: fadeInUp 0.8s forwards 0.2s;
+}
+
+.certificate-item:nth-child(2) {
+    animation: fadeInUp 0.8s forwards 0.4s;
+}
+
+.certificate-item:nth-child(3) {
+    animation: fadeInUp 0.8s forwards 0.6s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.certificate-image {
+    height: 220px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.certificate-image img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    border: 2px solid #eaeaea;
+    transition: all 0.5s ease;
+}
+
+.certificate-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 42, 108, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.view-btn {
+    background: white;
+    color: #1a2a6c;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.view-btn:hover {
+    background: #ff6b6b;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.certificate-content {
+    padding: 25px;
+    text-align: left;
+}
+
+.certificate-content h3 {
+    color: #1a2a6c;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.dark .certificate-content h3 {
+    color: #e2e8f0;
+}
+
+.certificate-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.dark .certificate-content p {
+    color: #94a3b8;
+}
+
+.certificate-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.dark .certificate-footer {
+    border-top: 1px solid #334155;
+}
+
+.issuer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.issuer-icon {
+    background: #1a2a6c;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark .issuer-icon {
+    background: #3b82f6;
+}
+
+.issuer-info {
+    text-align: left;
+}
+
+.issuer-info .name {
+    font-weight: 600;
+    color: #333;
+}
+
+.dark .issuer-info .name {
+    color: #e2e8f0;
+}
+
+.issuer-info .title {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.dark .issuer-info .title {
+    color: #94a3b8;
+}
+
+.date {
+    font-size: 0.85rem;
+    color: #777;
+    font-weight: 500;
+}
+
+.dark .date {
+    color: #94a3b8;
+}
+
+.certificate-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dark .certificate-item:hover {
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.1);
+}
+
+.certificate-item:hover .certificate-image img {
+    transform: scale(1.05);
+}
+
+.certificate-item:hover .certificate-overlay {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .certificate-item {
+        width: 100%;
+        max-width: 320px;
+       
+    }
+     
+   #location{
+    display: flex;
+    flex-direction: column;
+   }
+
+    .bubble, .floating-shape {
+        display: none;
+         
+    }
+}
+#foot{
+    display: flex;
+    justify-content: space-around;
+}
+#contact{
+    display: flex;
+    justify-content: space-around;
+    padding-left: 10%;
+    padding-right: 10%;
+
+}
+#projects{
+    width: 80%;
+    margin-left: 10%;
+    border-radius: 5px;
+}
+#skills{
+ width: 80%;
+    margin-left: 10%;
+    border-radius: 5px;   
+}
+#about{
+  width: 80%;
+    margin-left: 10%;
+    border-radius: 5px;    
+}
+#front{
+   width: 80%;
+    margin-left: 10%;
+    border-radius: 5px;   
+}
+#navvv{
+     display: flex;
+    justify-content: space-around;
+}
+#mobflex {
+    /* Standard property for modern browsers */
+    backdrop-filter: blur(0.5px);
+    /* Safari support */
+    -webkit-backdrop-filter: blur(0.5px);
+    
+    /* Using RGBA or HEX with transparency (80% opacity) */
+    /* This allows the blur effect to show through */
+    background-color: rgba(125, 134, 156, 0.8); 
+    
+    /* Optional: adds a thin border to define the shape better */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+
+
+
+
+
+
+/* Update existing background animation to work with bubbles */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3; /* Behind bubbles */
+    overflow: hidden;
+}
+
+/* Optional: Reduce opacity of existing shapes if using bubbles */
+.bubble-animation ~ .background-animation .floating-shape {
+    opacity: 0.02;
+}
+
+.bubble-animation ~ .background-animation .bubble {
+    opacity: 0.2;
+}
+
+
+/* ========== ENHANCED BUBBLE/BOBBLE ANIMATION ========== */
+.bubble-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bobble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+    box-shadow: 
+        inset 0 0 20px rgb(232, 254, 89),
+        inset 10px 0 40px rgba(255,255,255,0.2),
+        inset -10px 0 40px rgb(137, 255, 188),
+        inset 10px 0 300px rgb(255, 151, 234),
+        inset -10px 0 300px rgba(255, 130, 130, 0.985),
+        0 0 50px rgba(255,255,255,0.1),
+        -20px -20px 50px rgba(255,255,255,0.1);
+    animation: bobble 15s infinite ease-in-out;
+    opacity: 0.6;
+    filter: blur(1px);
+}
+
+/* Dark mode bubbles */
+.dark .bobble {
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), rgba(255,255,255,0.05));
+    box-shadow: 
+        inset 0 0 20px rgba(255,255,255,0.2),
+        inset 10px 0 40px rgba(255,255,255,0.1),
+        inset -10px 0 40px rgba(255,255,255,0.1),
+        inset 10px 0 300px rgba(255,255,255,0.1),
+        inset -10px 0 300px rgba(255,255,255,0.1),
+        0 0 50px rgba(255,255,255,0.05),
+        -20px -20px 50px rgba(255,255,255,0.05);
+}
+
+/* Enhanced bobble animation with 3D effect */
+@keyframes bobble {
+    0%, 100% {
+        transform: 
+            translateY(0) 
+            translateX(0) 
+            scale(1) 
+            rotate(0deg);
+        border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    }
+    25% {
+        transform: 
+            translateY(-20px) 
+            translateX(10px) 
+            scale(1.1) 
+            rotate(90deg);
+        border-radius: 40% 60% 54% 46% / 40% 60% 40% 60%;
+    }
+    50% {
+        transform: 
+            translateY(-40px) 
+            translateX(-10px) 
+            scale(0.9) 
+            rotate(180deg);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    75% {
+        transform: 
+            translateY(-20px) 
+            translateX(20px) 
+            scale(1.05) 
+            rotate(270deg);
+        border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+    }
+}
+
+/* Individual bubble animations - each has unique properties */
+.bobble-1 {
+    width: 120px;
+    height: 120px;
+    top: 10%;
+    left: 5%;
+    animation-duration: 18s;
+    animation-delay: 0s;
+    background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.6), rgba(59, 130, 246, 0.1));
+    animation-timing-function: ease-in-out;
+}
+
+.bobble-2 {
+    width: 200px;
+    height: 200px;
+    top: 20%;
+    right: 10%;
+    animation-duration: 25s;
+    animation-delay: 3s;
+    background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.5), rgba(139, 92, 246, 0.1));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bobble-3 {
+    width: 150px;
+    height: 150px;
+    bottom: 20%;
+    left: 15%;
+    animation-duration: 20s;
+    animation-delay: 6s;
+    background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.5), rgba(16, 185, 129, 0.1));
+    animation-timing-function: ease-in-out;
+}
+
+.bobble-4 {
+    width: 180px;
+    height: 180px;
+    bottom: 10%;
+    right: 20%;
+    animation-duration: 22s;
+    animation-delay: 9s;
+    background: radial-gradient(circle at 30% 30%, rgb(0, 0, 0), rgba(245, 159, 11, 0.978));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bobble-5 {
+    width: 100px;
+    height: 100px;
+    top: 60%;
+    left: 80%;
+    animation-duration: 17s;
+    animation-delay: 12s;
+    background: radial-gradient(circle at 30% 30%, rgba(26, 3, 3, 0.5), rgba(239, 68, 68, 0.1));
+    animation-timing-function: ease-in-out;
+}
+
+.bobble-6 {
+    width: 160px;
+    height: 160px;
+    top: 40%;
+    left: 60%;
+    animation-duration: 24s;
+    animation-delay: 4s;
+    background: radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.5), rgba(168, 85, 247, 0.1));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bobble-7 {
+    width: 140px;
+    height: 140px;
+    top: 70%;
+    left: 40%;
+    animation-duration: 19s;
+    animation-delay: 7s;
+    background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.5), rgba(14, 165, 233, 0.1));
+    animation-timing-function: ease-in-out;
+}
+
+.bobble-8 {
+    width: 220px;
+    height: 220px;
+    top: 30%;
+    left: 10%;
+    animation-duration: 28s;
+    animation-delay: 10s;
+    background: radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.5), rgba(34, 197, 94, 0.1));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Floating animation for bubbles */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(15px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-20px) rotate(3deg);
+    }
+}
+
+/* Bobble hover effect (desktop only) */
+@media (hover: hover) {
+    .bobble:hover {
+        transform: scale(1.2);
+        opacity: 0.8;
+        filter: blur(0);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+}
+
+/* Mobile optimizations for bubble animation */
+@media (max-width: 768px) {
+    .bobble {
+        opacity: 0.4;
+        filter: blur(2px);
+    }
+    
+    /* Reduce bubble count and size on mobile */
+    .bobble-animation .bobble:nth-child(n+5) {
+        display: none;
+    }
+    
+    .bobble-1, .bobble-2, .bobble-3, .bobble-4 {
+        width: 80px;
+        height: 80px;
+    }
+    
+    /* Slower animation on mobile for better performance */
+    .bobble {
+        animation-duration: 25s;
+    }
+    
+    /* Reduced blur on very small devices */
+    @media (max-width: 400px) {
+        .bobble {
+            opacity: 0.3;
+            filter: blur(1px);
+        }
+    }
+}
+
+/* Performance optimization */
+@media (prefers-reduced-motion: reduce) {
+    .bobble {
+        animation: none !important;
+        opacity: 0.2;
+    }
+}
+
+/* Dark mode adjustments */
+.dark .bobble {
+    opacity: 0.4;
+}
+
+.dark .bobble-1 {
+    background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.3), rgba(59, 130, 246, 0.05));
+}
+
+.dark .bobble-2 {
+    background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.3), rgba(139, 92, 246, 0.05));
+}
+
+.dark .bobble-3 {
+    background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.05));
+}
+
+.dark .bobble-4 {
+    background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.3), rgba(245, 158, 11, 0.05));
+}
+
+/* Pulsing effect for some bubbles */
+.bobble.pulse {
+    animation: bobblePulse 4s infinite ease-in-out;
+}
+
+@keyframes bobblePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.6;
+    }
+}
+
+/* Bubble trail effect */
+.bobble::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    filter: blur(15px);
+    opacity: 0.5;
+    z-index: -1;
+    animation: trail 3s infinite ease-in-out;
+}
+
+@keyframes trail {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.1;
+    }
+}
+
+/* Interaction with scroll */
+.bobble.scroll-effect {
+    animation: bobbleScroll 20s infinite linear;
+}
+
+@keyframes bobbleScroll {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Background overlay for depth */
+.bubble-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, transparent 50%, rgba(139, 92, 246, 0.05) 100%);
+    opacity: 0.5;
+}
+
+.dark .bubble-overlay {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, transparent 50%, rgba(76, 29, 149, 0.1) 100%);
+    opacity: 0.3;
+}
